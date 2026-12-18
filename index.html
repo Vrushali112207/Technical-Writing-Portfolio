@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vrushali Sharma — AI Technical Writer specialising in API documentation, GenAI documentation, software documentation and AI workflow automation.">
+  <meta name="theme-color" content="#102b46">
+  <title>Vrushali Sharma | AI Technical Writer</title>
+  <style>
+    :root {
+      --navy: #102b46;
+      --navy-2: #193e5c;
+      --teal: #087f83;
+      --teal-light: #dff2ef;
+      --coral: #e97858;
+      --ink: #203448;
+      --muted: #637487;
+      --paper: #fbfaf7;
+      --white: #ffffff;
+      --line: #dce5e7;
+      --shadow: 0 14px 38px rgba(16,43,70,.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(251,250,247,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(220,229,231,.9);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; color: var(--navy); font-family: Georgia, serif; font-size: 25px; font-weight: 700; letter-spacing: -.5px; }
+    .brand small { display: block; font: 700 10px/1.4 Inter, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); }
+    nav { display: flex; align-items: center; gap: 27px; }
+    nav a { text-decoration: none; font-size: 14px; font-weight: 650; color: var(--navy); }
+    nav a:hover, .text-link:hover { color: var(--teal); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid var(--teal); background: var(--teal); color: white;
+      padding: 12px 19px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      text-decoration: none; transition: .2s ease;
+    }
+    .button:hover { background: #06696d; transform: translateY(-1px); }
+    .button.outline { color: var(--navy); background: transparent; border-color: #a8bdc7; }
+    .button.outline:hover { background: var(--teal-light); border-color: var(--teal); }
+    .hero { padding: 76px 0 62px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; }
+    .eyebrow {
+      display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--teal-light);
+      color: #08666a; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    h1 { color: var(--navy); font: 700 clamp(42px, 5.3vw, 66px)/1.06 Georgia, "Times New Roman", serif; letter-spacing: -1.8px; margin: 22px 0 20px; }
+    h1 span { color: var(--teal); }
+    .lead { max-width: 650px; color: #455d70; font-size: 18px; line-height: 1.7; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-panel {
+      min-height: 340px; border-radius: 28px; padding: 28px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #e4f3f0 0%, #d8e9f2 55%, #f4e8df 100%);
+      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
+    }
+    .doc-window {
+      width: min(100%, 340px); background: rgba(255,255,255,.94); border: 1px solid white;
+      border-radius: 15px; padding: 20px; box-shadow: 0 18px 35px rgba(16,43,70,.14);
+      transform: rotate(-3deg); position: relative; z-index: 1;
+    }
+    .window-top { display: flex; gap: 6px; margin-bottom: 19px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #e97858; }
+    .dot:nth-child(2) { background: #e7b64e; } .dot:nth-child(3) { background: #55a88c; }
+    .doc-window h3 { color: var(--navy); margin: 0 0 13px; font-size: 19px; }
+    .line { height: 7px; border-radius: 8px; background: #dce7ed; margin: 9px 0; }
+    .line.short { width: 62%; } .line.mid { width: 82%; }
+    .code-chip { margin-top: 18px; padding: 13px; border-radius: 10px; color: #087f83; background: #e4f4f1; font: 700 13px ui-monospace, monospace; }
+    .orbit { position: absolute; width: 150px; height: 150px; border: 1px solid rgba(8,127,131,.25); border-radius: 50%; right: -28px; top: -25px; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(8,127,131,.2); border-radius: 50%; inset: 18px; }
+    .orbit:after { inset: 38px; }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; gap: 18px; }
+    .stat { padding: 0 18px; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; color: var(--navy); font-size: 18px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    section { padding: 72px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+    .kicker { color: var(--coral); font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px; font-weight: 800; }
+    h2 { color: var(--navy); font: 700 clamp(30px, 3.5vw, 42px)/1.15 Georgia, serif; margin: 7px 0 0; letter-spacing: -.7px; }
+    .section-intro { color: var(--muted); max-width: 570px; margin: 12px 0 0; }
+    .projects { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 8px 24px rgba(16,43,70,.045); }
+    .card-art { min-height: 132px; padding: 22px; display: flex; align-items: center; justify-content: center; }
+    .card:nth-child(1) .card-art { background: linear-gradient(135deg,#d9eef3,#e7f3ef); }
+    .card:nth-child(2) .card-art { background: linear-gradient(135deg,#e9e7fa,#f3e9ef); }
+    .card:nth-child(3) .card-art { background: linear-gradient(135deg,#f6eadb,#e5f0e9); }
+    .art-icon { width: 66px; height: 66px; border-radius: 18px; display: grid; place-items: center; color: var(--teal); background: rgba(255,255,255,.78); font-size: 28px; font-weight: 800; }
+    .card-body { padding: 21px; }
+    .card h3 { color: var(--navy); margin: 0 0 8px; font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .text-link { color: var(--teal); text-decoration: none; font-size: 13px; font-weight: 800; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 800; color: #176b6e; background: #e5f3f0; border-radius: 999px; padding: 5px 9px; margin: 0 5px 5px 0; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+    .about-note { padding: 28px; background: var(--navy); color: white; border-radius: var(--radius); }
+    .about-note .big { font: 700 38px/1 Georgia, serif; color: #8dd4ca; }
+    .about-note p { color: #d9e5ed; margin-bottom: 0; }
+    .about-copy p { color: #536779; margin-top: 0; }
+    .skill-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; margin-top: 20px; }
+    .skill { padding: 17px; background: white; border: 1px solid var(--line); border-radius: 13px; }
+    .skill strong { display: block; color: var(--navy); font-size: 14px; margin-bottom: 5px; }
+    .skill span { color: var(--muted); font-size: 12px; }
+    .experience { background: #f0f5f3; }
+    .timeline { display: grid; gap: 0; max-width: 850px; }
+    .job { display: grid; grid-template-columns: 175px 1fr; gap: 25px; padding: 21px 0; border-bottom: 1px solid #d8e4e0; }
+    .job:last-child { border-bottom: 0; }
+    .job time { color: var(--teal); font-size: 12px; font-weight: 800; }
+    .job h3 { margin: 0 0 3px; color: var(--navy); font-size: 16px; }
+    .job .company { color: var(--muted); font-size: 13px; }
+    .job p { margin: 8px 0 0; color: #536779; font-size: 13px; }
+    .contact-panel {
+      background: linear-gradient(115deg, var(--navy), #1b5265); color: white;
+      border-radius: 25px; padding: 38px; display: flex; align-items: center; justify-content: space-between; gap: 25px;
+    }
+    .contact-panel h2 { color: white; margin-bottom: 9px; }
+    .contact-panel p { color: #d4e2e9; margin: 0; }
+    .contact-panel .button { background: #fff; border-color: white; color: var(--navy); white-space: nowrap; }
+    footer { padding: 26px 0 34px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .socials { display: flex; gap: 18px; }
+    .socials a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding-top: 52px; }
+      .hero-panel { min-height: 285px; }
+      .projects { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(3), .stat:nth-child(4) { padding-top: 15px; }
+      nav { gap: 13px; } nav a { font-size: 12px; }
+      .nav .button { display: none; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 68px; align-items: flex-start; padding: 12px 0; flex-direction: column; gap: 8px; }
+      .brand { font-size: 21px; } nav { width: 100%; justify-content: space-between; gap: 8px; }
+      nav a { font-size: 11px; }
+      h1 { font-size: 43px; }
+      .lead { font-size: 16px; }
+      section { padding: 54px 0; }
+      .projects, .skill-list { grid-template-columns: 1fr; }
+      .job { grid-template-columns: 1fr; gap: 5px; }
+      .contact-panel { padding: 27px; flex-direction: column; align-items: flex-start; }
+      .stats { gap: 12px; }
+      .stat { padding-left: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Vrushali Sharma<small>AI Technical Writer</small></a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button" href="./Vrushali_AI_Technical_Writer.pdf" download>Download Resume <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">AI • API • Software Documentation</span>
+          <h1>Making complex technology <span>clear and useful.</span></h1>
+          <p class="lead">I’m an AI Technical Writer with a software engineering background. I create clear API, developer and enterprise software documentation—and build AI-powered workflows that make documentation more efficient.</p>
+          <div class="hero-actions">
+            <a class="button" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+            <a class="button outline" href="https://www.linkedin.com/in/vrushali-sharma-a76bb39a/" target="_blank" rel="noopener">View LinkedIn</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Illustration of an API documentation page">
+          <div class="orbit"></div>
+          <div class="doc-window">
+            <div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+            <h3>API Documentation</h3>
+            <div class="line"></div><div class="line mid"></div><div class="line"></div><div class="line short"></div>
+            <div class="code-chip">GET /api/v1/employees&nbsp; →&nbsp; 200 OK</div>
+            <div class="line mid"></div><div class="line short"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stats" aria-label="Professional highlights">
+      <div class="stat"><strong>5 years</strong><span>Documentation experience</span></div>
+      <div class="stat"><strong>9 years</strong><span>Java/J2EE engineering</span></div>
+      <div class="stat"><strong>5h → 1h</strong><span>Release documentation effort</span></div>
+      <div class="stat"><strong>AI + APIs</strong><span>Modern technical content</span></div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Selected work</div><h2>Documentation that makes technology usable.</h2>
+          <p class="section-intro">A selection of product documentation, API reference work and AI workflow projects.</p></div>
+        </div>
+        <div class="projects">
+          <article class="card">
+            <div class="card-art"><div class="art-icon">&lt;/&gt;</div></div>
+            <div class="card-body">
+              <span class="tag">API Documentation</span><span class="tag">Postman</span>
+              <h3>Employee Management REST API</h3>
+              <p>Authored,reviwed and validated REST API reference documentation with endpoint descriptions, request and response examples, and testing guidance in Postman.</p>
+              <a class="text-link" href="https://vrushaliabhale-4150705.docs.buildwithfern.com/" target="_blank" rel="noopener">Read API documentation →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><div class="art-icon">✦</div></div>
+            <div class="card-body">
+              <span class="tag">AI Automation</span><span class="tag">Make.com</span>
+              <h3>AI-powered Release Notes</h3>
+              <p>A Make.com workflow that transforms a PLB spreadsheet into release notes, reducing documentation effort from five hours to one hour per release.</p>
+               <a class="text-link" href="https://eu1.make.com/public/shared-scenario/ogx1L5w9MEj/plb-to-release-notes" target="_blank" rel="noopener">Workflow case study →</a>              
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><div class="art-icon">↗</div></div>
+            <div class="card-body"><span class="tag">API Test Automation</span><span class="tag">CI/CD Integration</span>
+              <h3>CI/CD Pipeline</h3>
+              <p>Implemented an automated API testing workflow using Postman and CI/CD integration to execute collection tests, validate API responses, and verify application functionality as part of the continuous integration process.</p><a class="text-link" href="https://github.com/Vrushali112207/CI-CD-Pipeline" target="_blank" rel="noopener">View CI/CD Workflow →</a>
+              
+              </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><div class="art-icon">⌕</div></div>
+            <div class="card-body">
+              <span class="tag">AI Workflow</span><span class="tag">n8n</span>
+              <h3>AI Job Search Automation Documentation</h3>
+              <p>An automation workflow connecting OpenAI, Groq, SerpAPI, Gmail API and Google Sheets to streamline job-search activities.</p>
+              <a class="text-link" href="https://github.com/Vrushali112207/AI-Job-Search-Automation-User-Guide" target="_blank" rel="noopener">Visit GitHub profile →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><div class="art-icon">文</div></div>
+            <div class="card-body">
+              <span class="tag">User Documentation</span><span class="tag">Knowledge Content</span>
+              <h3>Enterprise & User Guides</h3>
+              <p>User guides,Product Documentation, SOPs, FAQs, workflow documents, release notes and troubleshooting content for software and business processes.</p>
+          <a class="text-link" href="https://github.com/Vrushali112207/flight-booking-aggregator-api-docs/tree/main" target="_blank" rel="noopener">Selected writing samples →   </a> 
+          <a class="text-link" href=" https://github.com/Vrushali112207/Sample-Release-Note" target="_blank" rel="noopener">Sample Release Note →   </a>
+                       </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><div class="art-icon">AI</div></div>
+            <div class="card-body">
+              <span class="tag">GenAI</span><span class="tag">Human Review</span>
+              <h3>AI-assisted Documentation</h3>
+              <p>Using ChatGPT and Claude to accelerate drafting, with human validation against specifications, APIs, payloads and product behaviour.</p>
+             <a class="text-link" href=" https://github.com/Vrushali112207/APRON-MS" target="_blank" rel="noopener"> → Check example </a>    
+             
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="kicker">About me</div><h2>Engineering understanding. Writing clarity.</h2>
+          <p class="section-intro">I bring together hands-on software engineering experience and practical technical communication.</p>
+          <div class="about-note" style="margin-top:25px">
+            <div class="big">5 + 9</div>
+            <p>Years of documentation and software engineering experience, bringing technical context into user-focused content.</p>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>I’m an AI Technical Writer focused on API, developer and enterprise software documentation. My engineering background helps me read code and specifications, understand system behaviour, and collaborate effectively with developers and subject-matter experts.</p>
+          <p>I use AI tools to improve drafting efficiency, while checking AI-assisted content against source specifications and product behaviour to maintain accuracy.</p>
+          <p>My work spans API references, developer guides, user manuals, SOPs, release notes, FAQs, knowledge-base articles and workflow documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#f4f7f6">
+      <div class="wrap">
+        <div class="kicker">Capabilities</div><h2>Tools and areas of expertise.</h2>
+        <div class="skill-list">
+          <div class="skill"><strong>AI & Generative AI</strong><span>ChatGPT, Claude, prompt engineering, AI agents, AI-assisted authoring with human review</span></div>
+          <div class="skill"><strong>API & Developer Documentation</strong><span>REST APIs, OpenAPI/Swagger, Postman, developer guides, request and response examples</span></div>
+          <div class="skill"><strong>Technical Content</strong><span>User guides, SOPs, release notes, FAQs, knowledge bases, troubleshooting guides</span></div>
+          <div class="skill"><strong>Docs & Collaboration Tools</strong><span>Markdown, Git/GitHub, Confluence, Jira, draw.io, RoboHelp, DITA concepts, Oxygen XML</span></div>
+          <div class="skill"><strong>Automation & Integration</strong><span>Doc-as-Code,n8n, Make, SerpAPI, Groq, OpenAI, Gmail API, Google Sheets API, JSON</span></div>
+          <div class="skill"><strong>Engineering Foundation</strong><span>Java, J2EE, JavaScript, HTML, CSS, XML, SOAP, MySQL, Oracle, Subversion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience">
+      <div class="wrap">
+        <div class="kicker">Career journey</div><h2>Professional experience.</h2>
+        <div class="timeline" style="margin-top:25px">
+          <article class="job"><time>Jul 2026 – Present</time><div><h3>AI Documentation Specialist</h3><div class="company">Apron MS · Freelance / Project</div><p>Product documentation, user manuals, SOPs, functional guides, release notes and troubleshooting guides for an aircraft apron management system. Collaborate with developers and SMEs to validate product behaviour and content.</p></div></article>
+          <article class="job"><time>May 2022 – Dec 2025</time><div><h3>Technical Writer</h3><div class="company">Information Developers Foundation</div><p>Built an AI-powered release-notes workflow that reduced documentation effort from five hours to one hour per release; designed an AI-assisted job-search automation workflow.</p></div></article>
+          <article class="job"><time>Jan 2021 – Apr 2022</time><div><h3>Co-founder & Technical Writer</h3><div class="company">Vanshdev Tour and Travels</div><p>Created SOPs, user guides, FAQs and workflow documents for travel packages, hotel booking and itinerary processes; supported day-to-day operations.</p></div></article>
+          <article class="job"><time>Aug 2010 – Aug 2016</time><div><h3>Senior Software Developer</h3><div class="company">Verchaska Infotech Pvt. Ltd.</div><p>Delivered enterprise airline applications across the SDLC and designed OTA-compliant SOAP web services integrated with Navitaire.</p></div></article>
+          <article class="job"><time>Sep 2007 – Jul 2010</time><div><h3>Software Engineer</h3><div class="company">Chrysalis Information System Ltd.</div><p>Developed Java/J2EE applications for core banking systems and contributed to technical documentation and automated PDF reporting.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Education</div><h2>Learning and foundation.</h2></div></div>
+        <div class="skill-list">
+          <div class="skill"><strong>Diploma in Technical Writing</strong><span>Information Developers Foundation · 2020</span></div>
+          <div class="skill"><strong>Master of Computer Applications (MCA)</strong><span>Sikkim Manipal University - 2010</span></div>
+          <div class="skill"><strong>Diploma in IT</strong><span>NIIT-2007</span></div>
+          <div class="skill"><strong>Writing approach</strong><span>Microsoft Writing Style Guide · topic-based authoring · AI-assisted drafting with human reviewDoc-as-Code • Structured Authoring • Agile Documentation</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-panel">
+        <div><div class="kicker" style="color:#8dd4ca">Let’s connect</div><h2>Let’s make complex technology easier to understand.</h2><p>Open to opportunities in AI technical writing, API documentation and technical content.</p></div>
+        <a class="button" href="mailto:vrushaliabhale@gmail.com?subject=Technical%20Writing%20Opportunity">Email me ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Vrushali Sharma · AI Technical Writer</span>
+      <div class="socials">
+        <a href="mailto:vrushaliabhale@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/vrushali-sharma-a76bb39a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Vrushali112207" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
